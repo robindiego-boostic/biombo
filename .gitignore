@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+dist/
+build/
+*.egg-info/
+.venv/
+# datos reales: nunca al repo
+*.xlsx
+*.xls
+*.csv
+.biombo.yaml

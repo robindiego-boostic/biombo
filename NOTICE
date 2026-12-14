@@ -1,0 +1,6 @@
+Biombo
+Copyright 2026 Boostic (https://boostic.ai)
+
+Este producto se construye sobre veil-proxy (https://github.com/lemonadesaltbagel/veil),
+licencia Apache-2.0, y usa python-stdnum (LGPL-2.1+) como dependencia.
+Los reconocedores usan el formato YAML de Microsoft Presidio (MIT).

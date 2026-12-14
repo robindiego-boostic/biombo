@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "biombo"
+version = "0.2.0"
+description = "Tapa los datos de tus clientes (RUC, DNI, cuentas, CCI, razon social, nombres) antes de que lleguen a la IA. Una boveda y una llave por cliente. Sobre veil-proxy."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["veil-proxy==0.3.2", "python-stdnum>=1.20", "PyYAML>=6", "openpyxl>=3.1"]
+
+[project.scripts]
+biombo = "biombo.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["biombo"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"biombo.pth" = "biombo.pth"

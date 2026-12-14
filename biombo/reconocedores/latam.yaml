@@ -1,0 +1,51 @@
+# Reconocedores de Mexico, Colombia, Chile, Argentina y Espana (formato Presidio).
+# Solo documentos con digito de control: el validador descarta lo que solo se parece.
+recognizers:
+  - name: MxRfcRecognizer
+    supported_language: es
+    supported_entity: MX_RFC
+    patterns:
+      - {name: rfc, regex: "(?i)(?<![A-Z0-9])[A-ZÑ&]{3,4}\\d{6}[A-Z0-9]{3}(?![A-Z0-9])", score: 0.5}
+    context: [rfc, sat]
+
+  - name: MxCurpRecognizer
+    supported_language: es
+    supported_entity: MX_CURP
+    patterns:
+      - {name: curp, regex: "(?i)(?<![A-Z0-9])[A-Z]{4}\\d{6}[HM][A-Z]{5}[0-9A-Z]\\d(?![A-Z0-9])", score: 0.6}
+    context: [curp]
+
+  - name: MxClabeRecognizer
+    supported_language: es
+    supported_entity: MX_CLABE
+    patterns:
+      - {name: clabe, regex: "(?<!\\d)\\d{3} ?\\d{3} ?\\d{11} ?\\d(?!\\d)", score: 0.5}
+    context: [clabe, cuenta, transferencia]
+
+  - name: CoNitRecognizer
+    supported_language: es
+    supported_entity: CO_NIT
+    patterns:
+      - {name: nit, regex: "(?<![\\d.])\\d{3}\\.?\\d{3}\\.?\\d{3}-\\d(?!\\d)", score: 0.5}
+    context: [nit, dian]
+
+  - name: ClRutRecognizer
+    supported_language: es
+    supported_entity: CL_RUT
+    patterns:
+      - {name: rut, regex: "(?<![\\d.])\\d{1,2}\\.?\\d{3}\\.?\\d{3}-[\\dkK](?![\\w])", score: 0.5}
+    context: [rut, run]
+
+  - name: ArCuitRecognizer
+    supported_language: es
+    supported_entity: AR_CUIT
+    patterns:
+      - {name: cuit, regex: "(?<!\\d)(?:20|23|24|27|30|33|34)-\\d{8}-\\d(?!\\d)", score: 0.5}
+    context: [cuit, cuil, afip, arca]
+
+  - name: EsDniNieRecognizer
+    supported_language: es
+    supported_entity: ES_NIF
+    patterns:
+      - {name: dni o nie, regex: "(?i)(?<![\\w])[XYZ]?\\d{7,8}-?[A-Z](?![\\w])", score: 0.5}
+    context: [dni, nie, nif]

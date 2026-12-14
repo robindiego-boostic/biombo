@@ -1,0 +1,52 @@
+# Reconocedores de Peru en formato YAML de Microsoft Presidio (ad-hoc recognizers).
+# Este mismo archivo carga en Presidio (RecognizerRegistry.add_recognizers_from_yaml) y en Biombo.
+# El digito de control no va en el YAML: lo aplica biombo/validadores.py por entidad
+# (en Presidio, la contribucion upstream lo lleva como validate_result en una clase).
+recognizers:
+  - name: PeRucRecognizer
+    supported_language: es
+    supported_entity: PE_RUC
+    patterns:
+      - name: ruc
+        regex: "(?<!\\d)(?:10|15|16|17|20)\\d{9}(?!\\d)"
+        score: 0.5
+    context: [ruc, contribuyente, sunat]
+
+  - name: PeDniRecognizer
+    supported_language: es
+    supported_entity: PE_DNI
+    patterns:
+      - name: dni con etiqueta
+        regex: "(?i:(?<=DNI )|(?<=DNI: )|(?<=DNI:)|(?<=DNI N° )|(?<=DNI Nº )|(?<=DNI Nro. )|(?<=DNI N. ))\\d{8}(?!\\d)"
+        score: 0.6
+    context: [dni, documento, identidad]
+
+  - name: PeCuentaBancariaRecognizer
+    supported_language: es
+    supported_entity: PE_CUENTA
+    patterns:
+      - name: cuenta con guiones (BCP, Interbank, BBVA, Scotiabank)
+        regex: "(?<![\\d-])\\d{3,4}(?:-\\d{1,12}){1,4}(?![\\d-])"
+        score: 0.4
+      - name: cuenta o CCI sin separadores
+        regex: "(?<!\\d)(?<!\\d[.,])\\d{13,20}(?!\\d|[.,]\\d)"
+        score: 0.3
+    context: [cuenta, cta, cci, interbancaria, bcp, interbank, bbva, scotiabank, abono, transferencia]
+
+  - name: PeCelularRecognizer
+    supported_language: es
+    supported_entity: PE_CELULAR
+    patterns:
+      - name: celular de 9 digitos
+        regex: "(?<![\\d+])(?:\\+?51[ -]?)?9\\d{2}[ -]?\\d{3}[ -]?\\d{3}(?!\\d)"
+        score: 0.4
+    context: [cel, celular, telefono, whatsapp, movil]
+
+  - name: PeRazonSocialRecognizer
+    supported_language: es
+    supported_entity: PE_RAZON_SOCIAL
+    patterns:
+      - name: razon social con sufijo societario
+        regex: "(?<![\\w])(?:[A-ZÁÉÍÓÚÑ][\\w&'.-]*\\s+(?:(?:de|del|la|las|los|el|y|e)\\s+)?){1,7}(?:S\\.?\\s?A\\.?\\s?C\\.?|E\\.?\\s?I\\.?\\s?R\\.?\\s?L\\.?|S\\.?\\s?R\\.?\\s?L\\.?|S\\.?\\s?A\\.?\\s?A\\.?|S\\.A\\.)(?![\\w])"
+        score: 0.6
+    context: [empresa, proveedor, cliente, razon social]
