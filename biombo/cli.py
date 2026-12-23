@@ -2,9 +2,9 @@
 
 Por cliente (cada uno con su boveda, su llave y su puerto):
   biombo alta <carpeta> [--nombre N] [--clasificacion restringido|confidencial|interno] [--datos <carpeta>]
-  biombo abrir <carpeta>        arranca su proxy y abre Claude Code ahi
+  biombo abrir <carpeta> [--solo-proxy]   arranca su proxy (y abre Claude Code, salvo --solo-proxy)
   biombo cerrar <carpeta>       detiene su proxy
-  biombo semilla <carpeta>      vuelve a leer sus Excel (nombres nuevos)
+  biombo semilla <carpeta> [--datos <carpeta>]   vuelve a leer sus Excel (nombres nuevos)
   biombo baja <carpeta> --motivo "fin de contrato"   destruye boveda y llave
   biombo inventario             clientes, clasificacion, puerto, proxy activo
 
@@ -79,7 +79,12 @@ def main() -> int:
     if cmd == "baja":
         motivo = _opt(argv, "--motivo", "sin motivo")
         return clientes.baja(argv[0], motivo) if argv else _uso()
-    acciones = {"abrir": clientes.abrir, "cerrar": clientes.cerrar, "semilla": clientes.semilla}
+    if cmd == "abrir" and argv:
+        # --solo-proxy: lo usa el hook de inicio del kit (la app de Claude ya está abierta)
+        return clientes.abrir(argv[0], lanzar_claude="--solo-proxy" not in argv)
+    if cmd == "semilla" and argv:
+        return clientes.semilla(argv[0], _opt(argv, "--datos"))
+    acciones = {"cerrar": clientes.cerrar}
     if cmd in acciones and argv:
         return acciones[cmd](argv[0])
     return _uso()

@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.2.1 (21 dic 2026)
+
+- `abrir <carpeta> --solo-proxy`: enciende el proxy sin abrir Claude Code. Lo usa el aviso de inicio del kit de
+  Boostic, que protege la carpeta del sistema entera.
+- `semilla <carpeta> --datos <otra carpeta>`: aprende nombres de una carpeta de clientes que vive fuera.
+- Probado con Claude Code 2.1.330 y una cuenta Claude por suscripción: el modelo recibió `ruc_…` y `company_…`.
+
 ## 0.2.0 (14 dic 2026)
 
 - Nombre: Biombo (antes «veil-reglas»).

@@ -14,7 +14,7 @@ import glob
 import os
 import re
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 _DIR = os.path.join(os.path.dirname(__file__), "reconocedores")
 
 
