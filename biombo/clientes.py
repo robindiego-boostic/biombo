@@ -207,7 +207,10 @@ def abrir(carpeta: str, lanzar_claude: bool = True) -> int:
             return 1
     else:
         log = open(os.path.join(env["VEIL_HOME"], "proxy.log"), "a", encoding="utf-8")
-        flags = 0x00000008 | 0x08000000 if sys.platform == "win32" else 0  # DETACHED | NO_WINDOW
+        # NO_WINDOW | NEW_PROCESS_GROUP, sin DETACHED: con DETACHED el lanzador veil.exe queda sin consola y el
+        # python que arranca abre una consola NUEVA, visible (la ventana negra; medido 23 dic en Windows 11).
+        # Con NO_WINDOW toda la cadena comparte una consola oculta y el proxy sigue vivo al cerrar el chat.
+        flags = 0x08000000 | 0x00000200 if sys.platform == "win32" else 0
         subprocess.Popen([_veil(), "proxy", "--port", str(puerto),
                           "--pid-file", os.path.join(env["VEIL_HOME"], "proxy.pid")],
                          env=env, stdout=log, stderr=log, stdin=subprocess.DEVNULL,

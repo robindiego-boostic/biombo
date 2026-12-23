@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "biombo"
-version = "0.2.1"
+version = "0.2.2"
 description = "Tapa los datos de tus clientes (RUC, DNI, cuentas, CCI, razon social, nombres) antes de que lleguen a la IA. Una boveda y una llave por cliente. Sobre veil-proxy."
 readme = "README.md"
 requires-python = ">=3.11"

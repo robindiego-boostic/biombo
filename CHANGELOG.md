@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.2.2 (23 dic 2026)
+
+- Windows: el proxy que enciende `abrir` ya no abre una ventana negra de terminal. Corre en una consola oculta
+  y sigue encendido al cerrar el chat. Medido en Windows 11 con Windows Terminal.
+
 ## 0.2.1 (21 dic 2026)
 
 - `abrir <carpeta> --solo-proxy`: enciende el proxy sin abrir Claude Code. Lo usa el aviso de inicio del kit de
